@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Olloi · Strategy & Competitive Dossier</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,500;1,9..144,600&family=Hanken+Grotesk:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F4EFE6; --paper-2:#FBF8F1;
+    --ink:#171318; --ink-soft:#54505A; --ink-faint:#86818C;
+    --line:rgba(23,19,24,.12); --line-strong:rgba(23,19,24,.22);
+    --accent:#C2462B; --accent-deep:#9C3520;
+    --teal:#16685A; --teal-soft:#16685a18; --amber:#C98A1E; --miss:#B23A2A;
+    --shadow:0 1px 0 rgba(23,19,24,.04),0 18px 40px -28px rgba(23,19,24,.45);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:'Hanken Grotesk',sans-serif;
+    font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;
+    background-image:radial-gradient(circle at 12% -5%,#ffffff80,transparent 42%),
+      radial-gradient(circle at 95% 6%,#16685a14,transparent 38%);background-attachment:fixed}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E")}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
+  a{color:var(--accent-deep);text-decoration:none}
+
+  /* HEADER */
+  header.cover{padding:74px 0 48px;border-bottom:1.5px solid var(--ink)}
+  .kicker{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.3em;text-transform:uppercase;
+    color:var(--accent);display:flex;gap:14px;align-items:center}
+  .kicker::after{content:"";height:1px;flex:1;background:var(--line-strong)}
+  .brand{font-family:'Fraunces',serif;font-weight:900;font-size:clamp(58px,11vw,124px);line-height:.86;
+    letter-spacing:-.04em;margin:20px 0 4px}
+  .brand .dot{color:var(--accent)}
+  .cover h1{font-family:'Fraunces',serif;font-weight:500;font-style:italic;font-size:clamp(23px,3.6vw,36px);
+    color:var(--ink-soft);margin-top:8px;max-width:22ch;line-height:1.2}
+  .meta-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px}
+  .pill{font-family:'Space Mono',monospace;font-size:11.5px;letter-spacing:.05em;border:1px solid var(--line-strong);
+    border-radius:30px;padding:7px 14px;color:var(--ink-soft);background:#ffffff70}
+  .conf{color:var(--accent);border-color:var(--accent)}
+
+  section{padding:58px 0;border-bottom:1px solid var(--line)}
+  .sec-no{font-family:'Space Mono',monospace;font-size:13px;color:var(--accent);letter-spacing:.2em}
+  .sec-title{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(29px,5vw,44px);line-height:1.02;
+    letter-spacing:-.025em;margin:8px 0 4px}
+  .sec-sub{color:var(--ink-soft);max-width:66ch;font-size:18px;margin-bottom:30px}
+  h3{font-family:'Fraunces',serif;font-weight:600;font-size:24px;letter-spacing:-.01em;margin:32px 0 12px}
+  p.body{max-width:70ch;margin-bottom:14px}
+  strong{font-weight:700}
+
+  /* WHAT IS — hubs compact */
+  .hubs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0 8px}
+  .hub{background:var(--paper-2);border:1px solid var(--line);border-radius:14px;padding:20px;position:relative;overflow:hidden}
+  .hub::before{content:"";position:absolute;top:0;left:0;width:100%;height:3px;background:var(--accent)}
+  .hub:nth-child(2)::before{background:var(--teal)}
+  .hub:nth-child(3)::before{background:var(--amber)}
+  .hub h3{margin:2px 0 8px;font-size:21px}
+  .hub p{font-size:14px;color:var(--ink-soft);margin:0}
+  .hub .feat{font-family:'Space Mono',monospace;font-size:11px;color:var(--ink-faint);margin-top:10px;line-height:1.7}
+  .facts{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--ink);border-radius:14px;
+    overflow:hidden;margin-top:26px;background:var(--paper-2)}
+  .facts div{padding:18px 16px;border-right:1px solid var(--line)}
+  .facts div:last-child{border-right:none}
+  .facts .lab{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--ink-faint);margin-bottom:5px}
+  .facts .val{font-family:'Fraunces',serif;font-size:20px;font-weight:600;line-height:1.1}
+
+  /* HERO — Community AI */
+  .hero{background:var(--ink);color:var(--paper);border-radius:20px;padding:40px;margin-top:6px;
+    position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-80px;top:-80px;width:320px;height:320px;border-radius:50%;
+    background:radial-gradient(circle,#C2462B55,transparent 65%)}
+  .hero .flag{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--accent);background:#c2462b22;border:1px solid #c2462b66;padding:5px 12px;border-radius:30px;display:inline-block}
+  .hero h3{font-family:'Fraunces',serif;font-size:clamp(26px,4vw,38px);font-weight:600;color:var(--paper);
+    margin:16px 0 8px;letter-spacing:-.02em;max-width:20ch;position:relative}
+  .hero .sub{color:#D9D2C7;max-width:58ch;font-size:17px;position:relative}
+  .hero .demo{font-family:'Space Mono',monospace;font-size:13px;background:#ffffff12;border:1px solid #ffffff22;
+    border-radius:10px;padding:12px 16px;margin:18px 0 6px;color:#EDE7DC;position:relative;max-width:62ch}
+  .hero .demo b{color:var(--accent)}
+  .ai-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:#ffffff1a;border:1px solid #ffffff1a;
+    border-radius:14px;overflow:hidden;margin-top:22px;position:relative}
+  .ai-cell{background:#191519;padding:20px 22px}
+  .ai-cell .n{font-family:'Space Mono',monospace;font-size:12px;color:var(--accent)}
+  .ai-cell h4{font-family:'Hanken Grotesk';font-size:16px;font-weight:700;color:var(--paper);margin:6px 0 5px}
+  .ai-cell p{font-size:13.5px;color:#C7C0B6;margin:0}
+  .moat{position:relative;margin-top:18px;font-size:14.5px;color:#EDE7DC;border-left:2px solid var(--accent);padding-left:16px;max-width:66ch}
+  .moat b{color:#fff}
+
+  /* SIGNATURE elements grid */
+  .sig{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
+  .sigcard{background:var(--paper-2);border:1px solid var(--line);border-radius:14px;padding:20px;
+    box-shadow:var(--shadow);transition:.2s}
+  .sigcard:hover{transform:translateY(-3px);border-color:var(--line-strong)}
+  .sigcard .ic{font-family:'Space Mono',monospace;font-size:12px;color:var(--accent);letter-spacing:.04em}
+  .sigcard h4{font-family:'Fraunces',serif;font-size:19px;font-weight:600;margin:6px 0 7px;letter-spacing:-.01em}
+  .sigcard p{font-size:14px;color:var(--ink-soft);margin:0 0 10px}
+  .sigcard .only{font-family:'Space Mono',monospace;font-size:11px;color:var(--teal);background:var(--teal-soft);
+    padding:5px 9px;border-radius:6px;display:inline-block;line-height:1.4}
+
+  /* PROBLEM */
+  .probs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:6px}
+  .prob{border:1px solid var(--line);border-radius:13px;padding:18px;background:var(--paper-2)}
+  .prob .pn{font-family:'Fraunces',serif;font-style:italic;font-size:26px;color:var(--accent);line-height:1}
+  .prob h4{font-size:15.5px;font-weight:700;margin:8px 0 5px}
+  .prob p{font-size:13.5px;color:var(--ink-soft);margin:0}
+  .meta-prob{margin-top:18px;background:var(--ink);color:var(--paper);border-radius:13px;padding:22px 26px}
+  .meta-prob b{color:var(--accent)}
+  .meta-prob p{color:#E9E2D7;font-size:16.5px;margin:0;max-width:80ch}
+
+  /* COMPETITORS */
+  .grp-head{display:flex;align-items:baseline;gap:12px;margin:34px 0 4px;flex-wrap:wrap}
+  .grp-head .gtag{font-family:'Space Mono',monospace;font-size:11px;color:var(--paper);background:var(--accent);
+    padding:4px 10px;border-radius:6px;letter-spacing:.06em}
+  .grp-head h3{margin:0;font-size:22px}
+  .grp-note{color:var(--ink-soft);font-size:14.5px;max-width:76ch;margin:4px 0 14px}
+  .comp{border:1px solid var(--line);border-radius:13px;background:var(--paper-2);margin-bottom:11px;overflow:hidden;box-shadow:var(--shadow)}
+  .comp summary{list-style:none;cursor:pointer;padding:15px 20px;display:flex;align-items:center;gap:12px;font-weight:700;font-size:17px}
+  .comp summary::-webkit-details-marker{display:none}
+  .comp summary .seg{font-family:'Space Mono',monospace;font-weight:400;font-size:10.5px;color:var(--ink-faint);
+    border:1px solid var(--line-strong);border-radius:20px;padding:3px 9px}
+  .comp summary .chev{margin-left:auto;font-family:'Space Mono',monospace;color:var(--accent);transition:.2s;font-size:17px}
+  .comp[open] summary .chev{transform:rotate(45deg)}
+  .comp .inner{padding:2px 20px 18px;border-top:1px dashed var(--line)}
+  .comp .row{margin-top:12px}
+  .comp .rl{font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+  .rl.sell{color:var(--ink-faint)} .rl.beat{color:var(--miss)} .rl.win{color:var(--teal)}
+  .comp .row p{font-size:14px;color:var(--ink-soft);margin:0}
+  .comp .row.win{background:var(--teal-soft);border-radius:9px;padding:11px 13px}
+  .comp .row.win p{color:#0f4a40}
+  .also{font-size:14px;color:var(--ink-soft);background:#ffffff70;border:1px dashed var(--line-strong);
+    border-radius:11px;padding:13px 16px;margin-bottom:11px;max-width:90ch}
+  .also b{color:var(--ink)}
+
+  /* MATRIX */
+  .matrix-wrap{overflow-x:auto;margin-top:14px;border:1px solid var(--ink);border-radius:13px}
+  table.matrix{border-collapse:collapse;width:100%;min-width:740px;font-size:13px;background:var(--paper-2)}
+  table.matrix th,table.matrix td{padding:10px 11px;text-align:left;border-bottom:1px solid var(--line)}
+  table.matrix thead th{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.05em;text-transform:uppercase;
+    background:var(--ink);color:var(--paper)}
+  table.matrix tbody th{font-weight:700;font-size:13.5px;white-space:nowrap}
+  table.matrix tr.hero-row th,table.matrix tr.hero-row td{background:#16685a14}
+  table.matrix tr.olloi td,table.matrix tr.olloi th{background:#C2462B14;font-weight:600}
+  .yes{color:var(--teal);font-weight:700}.no{color:var(--ink-faint)}.part{color:var(--amber);font-weight:600}
+  table.matrix td small{display:block;color:var(--ink-faint);font-family:'Space Mono',monospace;font-size:9.5px;margin-top:2px}
+
+  /* GAPS */
+  .gap{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;border-top:1px solid var(--line);padding:20px 0}
+  .gap:first-of-type{border-top:none}
+  .gap .gn{font-family:'Fraunces',serif;font-weight:900;font-size:24px;color:var(--miss);line-height:1}
+  .gap h4{font-size:17px;font-weight:700;margin-bottom:4px}
+  .gap p{font-size:14.5px;color:var(--ink-soft);margin:0 0 8px;max-width:80ch}
+  .gap .fix{font-size:14px;background:#ffffff80;border:1px solid var(--line);border-radius:10px;padding:10px 13px;color:var(--ink)}
+  .gap .fix b{color:var(--teal)}
+
+  .closer{background:var(--ink);color:var(--paper);border-radius:18px;padding:42px}
+  .closer .kicker{color:var(--accent)}.closer .kicker::after{background:rgba(255,255,255,.2)}
+  .closer .oneliner{font-family:'Fraunces',serif;font-weight:500;font-style:italic;font-size:clamp(23px,3.8vw,36px);
+    line-height:1.22;letter-spacing:-.015em;margin:16px 0 8px;max-width:25ch}
+  .closer .oneliner b{font-style:normal;font-weight:700;color:var(--accent)}
+  .closer p{color:#D9D2C7;max-width:72ch}
+  footer{padding:34px 0 64px;text-align:center;color:var(--ink-faint);font-size:13px}
+  .note{font-size:12.5px;color:var(--ink-faint);margin-top:22px;max-width:84ch}
+
+  /* CAPABILITY STRIP + COMMERCE SPOTLIGHT */
+  .caps{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;align-items:center}
+  .caps .cl{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);margin-right:4px}
+  .caps span.c{font-size:13px;background:var(--ink);color:var(--paper);border-radius:8px;padding:7px 13px;font-weight:500}
+  .caps span.c.hot{background:var(--accent)}
+  .spotlight{margin-top:18px;background:linear-gradient(135deg,#c2462b10,#16685a0c);border:1px solid var(--accent);
+    border-radius:16px;padding:24px 26px;position:relative;overflow:hidden}
+  .spotlight .sf{font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:700}
+  .spotlight .two{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:14px}
+  .spotlight .two > div{border-left:2px solid var(--accent);padding-left:14px}
+  .spotlight h4{font-family:'Fraunces',serif;font-size:20px;margin:0 0 5px;font-weight:600}
+  .spotlight p{font-size:14px;color:var(--ink-soft);margin:0}
+  .spotlight .punch{margin-top:16px;font-size:14.5px;color:var(--ink);border-top:1px dashed var(--line-strong);padding-top:13px}
+  .spotlight .punch b{color:var(--accent-deep)}
+
+  /* SEGMENTS — pain -> solution */
+  .segblk{border:1px solid var(--line);border-radius:16px;background:var(--paper-2);margin-bottom:15px;overflow:hidden;box-shadow:var(--shadow)}
+  .segblk .sh{display:flex;align-items:center;gap:13px;padding:16px 22px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .segblk .sh .snum{font-family:'Fraunces',serif;font-weight:900;font-size:21px;color:var(--accent);font-style:italic}
+  .segblk .sh h3{margin:0;font-size:20px}
+  .segblk .sh .dm{font-family:'Space Mono',monospace;font-size:10.5px;color:var(--ink-soft);border:1px solid var(--line-strong);border-radius:20px;padding:4px 11px;margin-left:auto}
+  .painmap{padding:6px 22px 16px}
+  .pm-head{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:8px 0 2px}
+  .pm-head .ph{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+  .pm-head .ph.p{color:var(--miss)} .pm-head .ph.s{color:var(--teal)}
+  .pm-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch;padding:9px 0;border-top:1px dashed var(--line);font-size:14px}
+  .pm-pain{color:var(--ink-soft);border-left:2px solid #B23A2A55;padding-left:12px}
+  .pm-sol{color:var(--ink);border-left:2px solid var(--teal);padding-left:12px}
+  .pm-sol b{font-weight:700}
+
+  /* GOOGLE ADS */
+  .chstrip{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.14em;color:var(--ink-faint);
+    border:1px dashed var(--line-strong);border-radius:30px;padding:8px 16px;display:inline-block;margin-bottom:22px}
+  .adwrap{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+  .adcard{border:1px solid var(--line);border-radius:15px;background:var(--paper-2);padding:21px;box-shadow:var(--shadow)}
+  .adcard h4{font-family:'Fraunces',serif;font-size:20px;margin:0;display:flex;align-items:center;gap:9px}
+  .adcard h4 .dot2{width:9px;height:9px;border-radius:50%;background:var(--accent);flex:none}
+  .adlab{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);margin:15px 0 7px}
+  .kw{display:flex;flex-wrap:wrap;gap:6px}
+  .kw span{font-family:'Space Mono',monospace;font-size:11px;background:#16131808;border:1px solid var(--line);border-radius:6px;padding:5px 9px;color:var(--ink-soft)}
+  .aud{font-size:13.5px;color:var(--ink-soft);margin:0}
+  .adprev{margin-top:15px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:13px 15px}
+  .adprev .ad-tag{font-family:'Space Mono',monospace;font-size:10px;font-weight:700;color:#0a7c2f;border:1px solid #0a7c2f55;padding:1px 6px;border-radius:4px}
+  .adprev .ad-url{font-size:12px;color:var(--ink-faint);margin-left:7px}
+  .adprev .ad-head{color:#1a0dab;font-size:15.5px;margin:7px 0 3px;font-weight:600;line-height:1.25}
+  .adprev .ad-desc{font-size:13px;color:var(--ink-soft);margin:0}
+
+  /* PHASES */
+  .phases{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .phase{border:1px solid var(--line);border-radius:15px;background:var(--paper-2);overflow:hidden;box-shadow:var(--shadow)}
+  .phase .ptop{padding:17px 20px 13px;border-bottom:1px solid var(--line);position:relative}
+  .phase .ptop::before{content:"";position:absolute;top:0;left:0;width:100%;height:4px;background:var(--accent)}
+  .phase:nth-child(2) .ptop::before{background:var(--amber)}
+  .phase:nth-child(3) .ptop::before{background:var(--teal)}
+  .phase .pweek{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.06em;color:var(--ink-faint)}
+  .phase h4{font-family:'Fraunces',serif;font-size:25px;margin:3px 0 0;letter-spacing:-.01em}
+  .phase ul{list-style:none;padding:13px 20px 19px;font-size:13.5px}
+  .phase li{padding:7px 0 7px 19px;position:relative;color:var(--ink-soft);border-top:1px dashed var(--line)}
+  .phase li:first-child{border-top:none}
+  .phase li::before{content:"\2192";position:absolute;left:0;color:var(--accent);font-size:12px}
+  .repnote{font-size:13.5px;color:var(--ink);background:#ffffff80;border:1px solid var(--line);border-radius:11px;padding:12px 15px;margin-top:16px}
+  .repnote b{color:var(--accent-deep)}
+  .kpi-strip{display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--ink);border-radius:13px;overflow:hidden;margin-top:14px;background:var(--paper-2)}
+  .kpi-strip div{padding:13px 11px;border-right:1px solid var(--line)}
+  .kpi-strip div:last-child{border-right:none}
+  .kpi-strip .kl{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:4px}
+  .kpi-strip .kv{font-family:'Fraunces',serif;font-size:17px;font-weight:600;line-height:1.05}
+
+  .reveal{opacity:0;transform:translateY(14px);animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards}
+  @keyframes rise{to{opacity:1;transform:none}}
+  @media(max-width:820px){.hubs,.sig{grid-template-columns:1fr}.facts,.probs{grid-template-columns:1fr 1fr}
+    .ai-grid{grid-template-columns:1fr}.gap{grid-template-columns:1fr}.hero,.closer{padding:28px}
+    .adwrap,.phases{grid-template-columns:1fr}.pm-row,.pm-head{grid-template-columns:1fr}.pm-head .ph.s{display:none}
+    .kpi-strip{grid-template-columns:1fr 1fr 1fr}.spotlight .two{grid-template-columns:1fr}}
+  @media print{body{background:#fff}body::before{display:none}.comp,.gap,section{break-inside:avoid}.comp .inner{display:block!important}}
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <div class="wrap reveal">
+    <div class="kicker">Olloi · Confidential &nbsp;//&nbsp; Strategy & Competitive Dossier</div>
+    <div class="brand">Olloi<span class="dot">.</span></div>
+    <h1>The AI that runs the community — and the markets no one else serves end-to-end.</h1>
+    <div class="meta-row">
+      <span class="pill conf">Confidential</span>
+      <span class="pill">2026</span>
+      <span class="pill">Community AI · Three Hubs · Multi-vertical</span>
+      <span class="pill">olloi.com</span>
+    </div>
+  </div>
+</header>
+
+<!-- 01 WHAT -->
+<section>
+  <div class="wrap">
+    <div class="sec-no">01 — Definition</div>
+    <h2 class="sec-title">What is Olloi?</h2>
+    <p class="sec-sub">An AI-powered private community platform that brings knowledge, feedback, and culture into one secure app — "a community that truly knows each other." Founded 2025, made in India, delivered as a mobile app plus a web admin dashboard.</p>
+    <p class="body">Most "community" tools are really one tool with a community label — a chat app, a billing app, an alumni database, an intranet. Olloi's bet is that a workplace, an alumni network, a residents' society and a trust all break in the <strong>same place</strong>: information scatters, members have no structured way to be heard, and admins fly blind. Olloi unifies all three layers and puts an AI on top of them.</p>
+    <div class="hubs">
+      <div class="hub"><h3>Knowledge Hub</h3><p>The single source of truth.</p>
+        <div class="feat">Data Library · searchable files & policies<br>Skill Events · workshops & webinars<br>AI-curated news feed</div></div>
+      <div class="hub"><h3>Feedback Hub</h3><p>Member voice, made actionable.</p>
+        <div class="feat">Senate · transparent issue board<br>Surveys · structured pulse checks<br>Mood Tracker · real-time sentiment</div></div>
+      <div class="hub"><h3>People Hub</h3><p>Where culture is built.</p>
+        <div class="feat">Clubs & interests<br>Events & RSVP<br>Leaderboard, badges & goals</div></div>
+    </div>
+    <div class="facts">
+      <div><div class="lab">Founded</div><div class="val">2025 · India</div></div>
+      <div><div class="lab">Entry price</div><div class="val">Free → ₹99/mo</div></div>
+      <div><div class="lab">Form factor</div><div class="val">App + Web</div></div>
+      <div><div class="lab">Security</div><div class="val">Encrypted · private</div></div>
+    </div>
+    <div class="caps">
+      <span class="cl">Also built in</span>
+      <span class="c hot">Marketplace · products & courses</span>
+      <span class="c hot">Amenity Booking</span>
+      <span class="c">Goals & Leaderboard</span>
+      <span class="c">Community AI</span>
+      <span class="c">Admin Analytics</span>
+    </div>
+  </div>
+</section>
+
+<!-- 02 HERO + SIGNATURE -->
+<section>
+  <div class="wrap">
+    <div class="sec-no">02 — Why Olloi Wins</div>
+    <h2 class="sec-title">The hero, and the moat around it</h2>
+    <p class="sec-sub">One flagship product no rival can match — and the connected capabilities that make it possible. Lead every pitch here.</p>
+
+    <div class="hero">
+      <span class="flag">★ Hero Product</span>
+      <h3>Community AI — your frictionless intelligent assistant</h3>
+      <p class="sub">Ask in plain language; Olloi answers, acts, and connects you to the right people. The whole community becomes queryable.</p>
+      <div class="demo">› <b>"Get coding help from the community"</b> &nbsp;→&nbsp; Olloi returns a ranked list of experts, and can create the event or intro for you.</div>
+      <div class="ai-grid">
+        <div class="ai-cell"><div class="n">01</div><h4>Unified AI Search</h4><p>One bar across posts, documents, surveys and people. No silos — fast, context-aware discovery.</p></div>
+        <div class="ai-cell"><div class="n">02</div><h4>Natural-Language Actions</h4><p>Find a policy, book a space, create an event, check team goals — by typing a sentence.</p></div>
+        <div class="ai-cell"><div class="n">03</div><h4>Cross-Hub Intelligence</h4><p>Reasons across Knowledge + Feedback + People together — answers no single-purpose tool can assemble.</p></div>
+        <div class="ai-cell"><div class="n">04</div><h4>Personalised Matching</h4><p>Recommends content, clubs and the right expert for the question — a network that knows itself.</p></div>
+      </div>
+      <p class="moat"><b>Why it's defensible:</b> rival AI (where it exists) sits on a single data type — a chat log, a doc store. Olloi's AI sits on <b>all three hubs at once</b>, which is only possible because Olloi owns all three. The hero product is downstream of the architecture.</p>
+    </div>
+
+    <h3>Signature differentiators — what literally no one else gives</h3>
+    <div class="sig">
+      <div class="sigcard"><div class="ic">KEY 01</div><h4>The Voice Layer</h4>
+        <p>Senate (transparent issues) + Surveys + Mood Tracker turn member voice and live sentiment into tracked decisions.</p>
+        <span class="only">First-class sentiment — RWA & messaging tools have none</span></div>
+      <div class="sigcard"><div class="ic">KEY 02</div><h4>Culture Intelligence</h4>
+        <p>The Admin Dashboard reads engagement, sentiment, participation and AI insights — a pulse of the community, not a message count.</p>
+        <span class="only">Sentiment-led analytics, not vanity metrics</span></div>
+      <div class="sigcard"><div class="ic">KEY 03</div><h4>One App, Whole Stack</h4>
+        <p>Knowledge + Feedback + People + AI in one place — replaces WhatsApp + Drive + Forms + spreadsheet sprawl.</p>
+        <span class="only">Competitors do one layer; Olloi does all, connected</span></div>
+      <div class="sigcard"><div class="ic">KEY 04</div><h4>Every Community, One Platform</h4>
+        <p>Workplaces, associations, alumni, NGOs, startups, hobby groups — plus the India GTM into RWAs and trusts.</p>
+        <span class="only">Every rival is locked to a single vertical</span></div>
+      <div class="sigcard"><div class="ic">KEY 05</div><h4>Private by Design</h4>
+        <p>Encrypted in transit and at rest, invite-only, member-controlled. A community space — deliberately not social media.</p>
+        <span class="only">vs ad-driven Facebook Groups & Meta-owned WhatsApp</span></div>
+      <div class="sigcard"><div class="ic">KEY 06</div><h4>AI Depth at India Price</h4>
+        <p>Enterprise-grade intelligence from free to ₹99/mo. The market is "AI but costly" or "cheap but dumb" — Olloi is neither.</p>
+        <span class="only">Free to 50 members · ₹99/mo · no USD tax</span></div>
+    </div>
+
+    <div class="spotlight">
+      <div class="sf">★ Built-in Commerce & Bookings</div>
+      <div class="two">
+        <div>
+          <h4>Marketplace — products & courses</h4>
+          <p>Communities sell courses, event passes, merchandise and digital products in-app — turning a member base into revenue without a second platform.</p>
+        </div>
+        <div>
+          <h4>Amenity Booking</h4>
+          <p>Reserve halls, gyms, clubhouses, meeting rooms and facilities by slot — bookable in plain language through Community AI ("book the clubhouse Saturday 6pm").</p>
+        </div>
+      </div>
+      <p class="punch"><b>Why it matters:</b> creator tools (Mighty, Circle, Skool) sell courses but do nothing else; RWA tools (MyGate) book amenities but have no community or AI. Olloi is the only platform that puts <b>community + commerce + operations</b> in one app.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 03 PROBLEM -->
+<section>
+  <div class="wrap">
+    <div class="sec-no">03 — The Problem</div>
+    <h2 class="sec-title">Why communities collapse</h2>
+    <p class="sec-sub">Every community Olloi targets runs today — on tools never built for it. Four predictable failures, one structural cause.</p>
+    <div class="probs">
+      <div class="prob"><div class="pn">01</div><h4>Communication chaos</h4><p>WhatsApp overflows; announcements drown; no searchable record.</p></div>
+      <div class="prob"><div class="pn">02</div><h4>Zero engagement data</h4><p>Admins can't see who's active, what works, or what members need.</p></div>
+      <div class="prob"><div class="pn">03</div><h4>Knowledge lost to DMs</h4><p>Policies and documents scatter across email, drives and chats.</p></div>
+      <div class="prob"><div class="pn">04</div><h4>No structured feedback</h4><p>No safe, transparent channel to raise issues or vote on matters.</p></div>
+    </div>
+    <div class="meta-prob"><p>Each failure gets patched with a <b>different</b> single-purpose tool — chat to talk, Drive for files, Forms for surveys, a spreadsheet for members. Nothing connects, nothing is searchable across, no one owns the whole picture. Communities don't fail for lack of effort; they fail for lack of <b>one connected system with intelligence on top</b>. That is exactly Olloi.</p></div>
+  </div>
+</section>
+
+<!-- 04 COMPETITORS -->
+<section>
+  <div class="wrap">
+    <div class="sec-no">04 — The Field</div>
+    <h2 class="sec-title">Competitive landscape</h2>
+    <p class="sec-sub">Olloi has no single direct rival — it competes with five categories, each strong in its lane. The leader of each is expanded; the rest are noted in brief. Pricing is indicative 2026 and shifts often.</p>
+
+    <div class="grp-head"><span class="gtag">A</span><h3>Messaging-first incumbents — the real default</h3></div>
+    <p class="grp-note">What ~90% of target communities use today. The toughest competitor — not on features, but on free, familiar inertia.</p>
+    <details class="comp"><summary>WhatsApp Groups & Communities <span class="seg">Free · Meta</span><span class="chev">+</span></summary>
+      <div class="inner">
+        <div class="row"><div class="rl sell">Key selling points</div><p>Free, universal, zero learning curve, already on every phone. Communities now nest groups under announcement channels.</p></div>
+        <div class="row"><div class="rl beat">Where it beats Olloi</div><p>Instant adoption — no install, no behaviour change. Unbeatable on price for pure broadcast.</p></div>
+        <div class="row win"><div class="rl win">Where Olloi wins</div><p>No history search, knowledge library, surveys, voting, analytics, RSVP or AI — and Meta owns the data. Everything that turns a group into a managed community is absent.</p></div>
+      </div></details>
+    <div class="also"><b>Also in this group:</b> <b>Telegram</b> (huge groups + bots, but technical and still chat-only), <b>Discord</b> (great for online/gaming communities, intimidating and culturally wrong for offline Indian trusts/RWAs), <b>Slack</b> (best team chat, but per-user pricing and no member-voice/RSVP/AI), <b>Facebook Groups</b> (familiar but ad-driven, weak privacy, no real analytics). All share Olloi's win line: chat without knowledge, voice, intelligence or analytics.</div>
+
+    <div class="grp-head"><span class="gtag">B</span><h3>Global creator-community platforms</h3></div>
+    <p class="grp-note">Closest in spirit, but USD-priced and built for the online creator/course economy — not Indian offline communities.</p>
+    <details class="comp"><summary>Mighty Networks <span class="seg">~$79–$425/mo</span><span class="chev">+</span></summary>
+      <div class="inner">
+        <div class="row"><div class="rl sell">Key selling points</div><p>Mature community + courses + memberships, strong native mobile, AI features, unlimited members; entry ~$79/mo, higher tiers cut fees.</p></div>
+        <div class="row"><div class="rl beat">Where it beats Olloi</div><p>Far more mature monetisation — battle-tested payments, transaction-fee tiers and a decade of paid-membership infrastructure — proven at scale, polished UX.</p></div>
+        <div class="row win"><div class="rl win">Where Olloi wins</div><p>~₹6,500+/mo plus transaction fees vs ₹99; no free 50-member tier; no India/vernacular fit; built for creators monetising an audience, not a society or trust. No segment workflows, no member-voice layer — and Olloi now ships its own marketplace for products & courses, closing the one capability gap.</p></div>
+      </div></details>
+    <div class="also"><b>Also:</b> <b>Circle.so</b> (~$89/mo, beautiful customisation, no fees) and <b>Skool</b> ($99/mo, dead-simple, gamified) — both excellent, both USD, creator-only, no free tier, no India segment fit, no Feedback/Voice layer. Their core hook — selling courses — Olloi now matches with its own marketplace.</div>
+
+    <div class="grp-head"><span class="gtag">C</span><h3>India society / RWA operations tools</h3></div>
+    <p class="grp-note">They own the RWA segment — but as operations & security ERPs, not engagement or intelligence platforms. Olloi both competes and complements here.</p>
+    <details class="comp"><summary>MyGate <span class="seg">~₹3–15/flat/mo</span><span class="chev">+</span></summary>
+      <div class="inner">
+        <div class="row"><div class="rl sell">Key selling points</div><p>India's most-adopted society app (27,000+ societies); a 250+ feature ERP — visitor/gate security, accounting, billing, dues, helpdesk, amenity booking. Deep and trusted.</p></div>
+        <div class="row"><div class="rl beat">Where it beats Olloi</div><p>Enormous trust and scale, true financial ERP and maintenance billing, and visitor/gate security — often the #1 buying trigger. Olloi does none of this.</p></div>
+        <div class="row win"><div class="rl win">Where Olloi wins</div><p>Security/accounting-first, not culture-first: no Community AI, no unified search, weak knowledge hub, no Voice/sentiment layer, RWA-only. Olloi is the engagement + intelligence layer MyGate lacks — now with its own amenity booking too — and serves three segments MyGate can't touch.</p></div>
+      </div></details>
+    <div class="also"><b>Also:</b> <b>NoBrokerHood</b>, <b>ApnaComplex</b> (est. 2010, strong accounting), <b>ADDA</b> (~17 lakh households, ad-free, great finance). All ops/security/accounting-led, RWA-only, no AI assistant and no first-class member-voice system.</div>
+
+    <div class="grp-head"><span class="gtag">D</span><h3>Alumni & institution platforms</h3></div>
+    <p class="grp-note">Deep on alumni advancement — but blind to current members and useless to the other segments.</p>
+    <details class="comp"><summary>Vaave <span class="seg">India · alumni · custom</span><span class="chev">+</span></summary>
+      <div class="inner">
+        <div class="row"><div class="rl sell">Key selling points</div><p>India's leading alumni platform (est. 2013), 540+ institutions across 22 countries; AI database-building, job board, fundraising, mentorship, reunions, mobile app.</p></div>
+        <div class="row"><div class="rl beat">Where it beats Olloi</div><p>Purpose-built alumni depth — donor pipelines, executive-hiring, advancement insights — and a real institutional track record.</p></div>
+        <div class="row win"><div class="rl win">Where Olloi wins</div><p>Alumni-only — ignores current students/clubs, has no Voice/mood layer for the live community, no Community AI of Olloi's depth, and no RWA/NGO/corporate reach. Olloi covers the whole lifecycle.</p></div>
+      </div></details>
+    <div class="also"><b>Also:</b> <b>Almabase</b> (advancement-grade CRM sync, fundraising depth) and <b>Hivebrite / Graduway / AlmaConnect</b> (configurable enterprise alumni portals). All alumni/association-only, enterprise-priced, no India-affordable freemium, no multi-vertical reach.</div>
+
+    <div class="grp-head"><span class="gtag">E</span><h3>Enterprise employee-experience suites</h3></div>
+    <p class="grp-note">Powerful, but priced for large enterprises (lakhs/year) and useless to a society, college or trust.</p>
+    <details class="comp"><summary>Workvivo (by Zoom) <span class="seg">~$20k+/yr</span><span class="chev">+</span></summary>
+      <div class="inner">
+        <div class="row"><div class="rl sell">Key selling points</div><p>Polished EXP — social feed, recognition, surveys, intranet, analytics, 40+ integrations, SSO; built for 200–2,000+ employee orgs, Zoom-backed.</p></div>
+        <div class="row"><div class="rl beat">Where it beats Olloi</div><p>Enterprise-grade recognition, deep HRIS/SSO integrations, mature analytics, Zoom's resourcing.</p></div>
+        <div class="row win"><div class="rl win">Where Olloi wins</div><p>From ~$20,000/yr (~₹17L+), only viable for 200+ employee firms — irrelevant to SMEs, associations and Olloi's other segments. Olloi delivers feed + recognition + surveys + knowledge + AI from ₹99/mo.</p></div>
+      </div></details>
+    <div class="also"><b>Also:</b> <b>Staffbase</b> (~$30k+/yr, multilingual enterprise comms), <b>Simpplr</b> (AI-driven EXP, analyst leader), <b>Microsoft Viva Engage</b> (~$2/user/mo but needs all of Microsoft 365). All corporate-only; none span verticals or hit an India price.</div>
+
+    <h3>The whole field in one table</h3>
+    <p class="body" style="max-width:74ch"><span class="yes">●</span> full · <span class="part">◐</span> partial / paid-tier · <span class="no">○</span> none.</p>
+    <div class="matrix-wrap">
+      <table class="matrix">
+        <thead><tr><th>Capability</th><th>Olloi</th><th>WhatsApp</th><th>Mighty</th><th>MyGate</th><th>Vaave</th><th>Workvivo</th></tr></thead>
+        <tbody>
+          <tr class="olloi hero-row"><th>Community AI across all hubs</th><td class="yes">●</td><td class="no">○</td><td class="part">◐</td><td class="no">○</td><td class="part">◐</td><td class="part">◐</td></tr>
+          <tr class="olloi"><th>Voice layer · Senate + Mood</th><td class="yes">●</td><td class="no">○</td><td class="no">○</td><td class="no">○</td><td class="no">○</td><td class="part">◐</td></tr>
+          <tr class="olloi"><th>Knowledge hub + search</th><td class="yes">●</td><td class="no">○</td><td class="part">◐</td><td class="part">◐</td><td class="part">◐</td><td class="yes">●</td></tr>
+          <tr class="olloi"><th>People · clubs · RSVP · badges</th><td class="yes">●</td><td class="no">○</td><td class="yes">●</td><td class="part">◐</td><td class="part">◐</td><td class="part">◐</td></tr>
+          <tr class="olloi"><th>Culture-intelligence dashboard</th><td class="yes">●</td><td class="no">○</td><td class="yes">●</td><td class="yes">●</td><td class="yes">●</td><td class="yes">●</td></tr>
+          <tr class="olloi"><th>Multi-vertical reach</th><td class="yes">●</td><td class="part">◐</td><td class="no">○</td><td class="no">○</td><td class="no">○</td><td class="no">○</td></tr>
+          <tr class="olloi"><th>Free / India-priced entry</th><td class="yes">●<small>₹0–99/mo</small></td><td class="yes">●<small>free</small></td><td class="no">○<small>~$79/mo</small></td><td class="part">◐<small>per flat</small></td><td class="no">○<small>custom</small></td><td class="no">○<small>~$20k/yr</small></td></tr>
+          <tr class="olloi"><th>Private · invite-only · no ads</th><td class="yes">●</td><td class="part">◐</td><td class="yes">●</td><td class="yes">●</td><td class="yes">●</td><td class="yes">●</td></tr>
+          <tr class="olloi"><th>Marketplace · products & courses</th><td class="yes">●</td><td class="no">○</td><td class="yes">●</td><td class="no">○</td><td class="no">○</td><td class="no">○</td></tr>
+          <tr class="olloi"><th>Amenity / space booking</th><td class="yes">●</td><td class="no">○</td><td class="no">○</td><td class="yes">●</td><td class="no">○</td><td class="no">○</td></tr>
+          <tr><th>Billing / gate security (RWA ops)</th><td class="no">○</td><td class="no">○</td><td class="no">○</td><td class="yes">●</td><td class="no">○</td><td class="no">○</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 05 GAPS -->
+<section>
+  <div class="wrap">
+    <div class="sec-no">05 — Honest Gaps</div>
+    <h2 class="sec-title">Where Olloi is missing</h2>
+    <p class="sec-sub">Where a focused incumbent beats us today — and the strategic answer. Knowing these protects deals from a surprise objection.</p>
+    <div class="gap"><div class="gn">01</div><div>
+      <h4>No RWA financial ERP or gate security</h4>
+      <p>Olloi now handles amenity booking, but maintenance billing, dues collection and visitor/gate security — often the #1 RWA buying trigger — are still owned completely by MyGate, ADDA and ApnaComplex.</p>
+      <div class="fix"><b>Strategy:</b> Don't fight here. Position Olloi as the engagement & voice layer <em>on top of</em> an ops tool, and lead RWA pitches with the complaint board, AGM/RSVP and Community AI — not finance.</div></div></div>
+    <div class="gap"><div class="gn">02</div><div>
+      <h4>No deep alumni-advancement engine</h4>
+      <p>Vaave and Almabase offer donor pipelines, CRM sync and fundraising programs serious universities depend on.</p>
+      <div class="fix"><b>Strategy:</b> Win the <em>live</em> community — current students, clubs, events, feedback — where alumni tools are weak; treat heavy advancement universities as a later build, not the beachhead.</div></div></div>
+    <div class="gap"><div class="gn">03</div><div>
+      <h4>No track record yet — the trust gap</h4>
+      <p>Founded 2025, no large reference deployments. Rivals cite 27,000 societies, 17 lakh households, 540+ institutions. A cautious buyer asks "who else uses this?"</p>
+      <div class="fix"><b>Strategy:</b> Make the pilots a <b>case-study factory</b> — named logos, before/after metrics, testimonials from week one. Offer "first month free" to de-risk being someone's first.</div></div></div>
+    <div class="gap"><div class="gn">04</div><div>
+      <h4>Shallow enterprise integrations & compliance</h4>
+      <p>Workvivo and Staffbase ship SSO, 40+ integrations, HRIS sync and content governance; Olloi's API lives in higher tiers and is early.</p>
+      <div class="fix"><b>Strategy:</b> Target SMEs and associations (under ~200 people) that enterprise suites price out, where "great core + affordable + AI" beats "deep but ₹17L/yr." Build SSO + key integrations into the Business roadmap.</div></div></div>
+    <div class="gap"><div class="gn">05</div><div>
+      <h4>Marketplace & monetisation are new, not yet proven</h4>
+      <p>Olloi now has a marketplace for products & courses — but Mighty, Circle and Skool have a decade of payment infrastructure, transaction-fee tiers and checkout polish. Having the feature isn't the same as having battle-tested rails.</p>
+      <div class="fix"><b>Strategy:</b> Position the marketplace as a bundled bonus on top of the community/AI core (not a standalone Teachable rival), prove it on a few pilot communities first, and harden payments/payouts before pushing it as a headline.</div></div></div>
+  </div>
+</section>
+
+<!-- 06 SEGMENTS -->
+<section>
+  <div class="wrap">
+    <div class="sec-no">06 — Go-To-Market · Segments</div>
+    <h2 class="sec-title">The problem we solve, community by community</h2>
+    <p class="sec-sub">Four priority verticals. The underlying break is identical — scatter, no voice, no data — but the decision-maker, language and proof differ. Each maps a real pain to the exact Olloi feature that closes it.</p>
+
+    <div class="segblk">
+      <div class="sh"><span class="snum">01</span><h3>Residential Welfare Associations (RWAs)</h3><span class="dm">President · Secretary · Treasurer</span></div>
+      <div class="painmap">
+        <div class="pm-head"><div class="ph p">The pain</div><div class="ph s">Olloi solves it</div></div>
+        <div class="pm-row"><div class="pm-pain">Circulars lost in WhatsApp floods</div><div class="pm-sol"><b>Knowledge Hub</b> — pinned circulars, searchable docs</div></div>
+        <div class="pm-row"><div class="pm-pain">No structured complaint system</div><div class="pm-sol"><b>Feedback Senate</b> — transparent complaint board</div></div>
+        <div class="pm-row"><div class="pm-pain">Maintenance-fee reminders scattered</div><div class="pm-sol"><b>Announcements + polls</b> for fee-collection drives</div></div>
+        <div class="pm-row"><div class="pm-pain">Event planning chaos — AGMs, festivals</div><div class="pm-sol"><b>Events + RSVP</b> for AGMs, Holi, Diwali meets</div></div>
+        <div class="pm-row"><div class="pm-pain">Zero visibility on resident engagement</div><div class="pm-sol"><b>Admin Dashboard</b> — engagement & sentiment data</div></div>
+        <div class="pm-row"><div class="pm-pain">Clubhouse, gym & hall bookings clash on WhatsApp</div><div class="pm-sol"><b>Amenity Booking</b> — slot-based facility reservations</div></div>
+      </div>
+    </div>
+
+    <div class="segblk">
+      <div class="sh"><span class="snum">02</span><h3>Educational Institutions & Alumni</h3><span class="dm">Principal · Dean · Alumni Cell · IQAC</span></div>
+      <div class="painmap">
+        <div class="pm-head"><div class="ph p">The pain</div><div class="ph s">Olloi solves it</div></div>
+        <div class="pm-row"><div class="pm-pain">Alumni lose touch post-graduation</div><div class="pm-sol"><b>Alumni People Hub</b> — stay connected, reunions</div></div>
+        <div class="pm-row"><div class="pm-pain">No centralized placement-cell network</div><div class="pm-sol"><b>Knowledge Hub</b> — job boards, company postings</div></div>
+        <div class="pm-row"><div class="pm-pain">Club & fest announcements scattered</div><div class="pm-sol"><b>Events + RSVP</b> — Techfest, cultural, placements</div></div>
+        <div class="pm-row"><div class="pm-pain">Student feedback not captured formally</div><div class="pm-sol"><b>Feedback Surveys</b> — structured pulse checks</div></div>
+        <div class="pm-row"><div class="pm-pain">No mentorship-matching system</div><div class="pm-sol"><b>Interest clubs</b> — mentor–mentee pairing</div></div>
+        <div class="pm-row"><div class="pm-pain">No way to sell courses, webinars or event passes</div><div class="pm-sol"><b>Marketplace</b> — paid courses, workshops & merch</div></div>
+      </div>
+    </div>
+
+    <div class="segblk">
+      <div class="sh"><span class="snum">03</span><h3>Religious Groups & Trusts</h3><span class="dm">Chairman · Pandit · Imam · Priest · Secretary</span></div>
+      <div class="painmap">
+        <div class="pm-head"><div class="ph p">The pain</div><div class="ph s">Olloi solves it</div></div>
+        <div class="pm-row"><div class="pm-pain">Rituals/event dates announced late or missed</div><div class="pm-sol"><b>Events Hub</b> — Pooja, Aarti, prayer-timing RSVP</div></div>
+        <div class="pm-row"><div class="pm-pain">Donation tracking not transparent</div><div class="pm-sol"><b>Knowledge Hub</b> — donation records, audit trail</div></div>
+        <div class="pm-row"><div class="pm-pain">Volunteer coordination happens over phone</div><div class="pm-sol"><b>People Hub clubs</b> — seva groups, volunteer teams</div></div>
+        <div class="pm-row"><div class="pm-pain">No record of announcements or teachings</div><div class="pm-sol"><b>Data Library</b> — video/audio of discourses & kirtans</div></div>
+        <div class="pm-row"><div class="pm-pain">Younger members feel disconnected</div><div class="pm-sol"><b>Leaderboard + clubs</b> — youth engagement programs</div></div>
+        <div class="pm-row"><div class="pm-pain">Hall & venue bookings for functions done manually</div><div class="pm-sol"><b>Amenity Booking</b> — reserve halls & facilities by slot</div></div>
+      </div>
+    </div>
+
+    <div class="segblk">
+      <div class="sh"><span class="snum">04</span><h3>Professional Associations & Corporate Teams</h3><span class="dm">HR Head · Chapter President · CEO · Community Mgr</span></div>
+      <div class="painmap">
+        <div class="pm-head"><div class="ph p">The pain</div><div class="ph s">Olloi solves it</div></div>
+        <div class="pm-row"><div class="pm-pain">Company culture is invisible / unmeasured</div><div class="pm-sol"><b>People Hub</b> — clubs, interests, culture-building</div></div>
+        <div class="pm-row"><div class="pm-pain">Employee voice not captured at scale</div><div class="pm-sol"><b>Feedback Senate + Mood Tracker</b> — employee pulse</div></div>
+        <div class="pm-row"><div class="pm-pain">Knowledge silos across departments</div><div class="pm-sol"><b>Knowledge Hub</b> — single source of truth</div></div>
+        <div class="pm-row"><div class="pm-pain">Engagement programs see low participation</div><div class="pm-sol"><b>Goals + Leaderboard</b> — gamified engagement</div></div>
+        <div class="pm-row"><div class="pm-pain">No unified hub for SOPs, policies, learning</div><div class="pm-sol"><b>Community AI</b> — unified search across all content</div></div>
+        <div class="pm-row"><div class="pm-pain">No internal store for courses, perks or meeting rooms</div><div class="pm-sol"><b>Marketplace + Amenity Booking</b> — learning store & room reservations</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 GOOGLE ADS -->
+<section>
+  <div class="wrap">
+    <div class="sec-no">07 — Go-To-Market · Online</div>
+    <h2 class="sec-title">Google Ads strategy</h2>
+    <p class="sec-sub">A segment-by-segment paid engine that points to the free tier as the no-risk entry. Target cost-per-lead under ₹500; let "Free for 50 members" do the converting.</p>
+    <span class="chstrip">SEARCH · DISPLAY · YOUTUBE PRE-ROLL · REMARKETING</span>
+
+    <div class="adwrap">
+      <div class="adcard">
+        <h4><span class="dot2"></span>RWAs</h4>
+        <div class="adlab">Keywords</div>
+        <div class="kw"><span>RWA management app</span><span>society management software India</span><span>housing society app</span></div>
+        <div class="adlab">Audience</div>
+        <p class="aud">Homeowners 30–60, Tier 1/2 cities. Search intent: problem-aware.</p>
+        <div class="adprev"><span class="ad-tag">Ad</span><span class="ad-url">olloi.com</span>
+          <div class="ad-head">Stop Managing Your Society on WhatsApp</div>
+          <p class="ad-desc">Olloi handles announcements, complaints, AGMs & amenity bookings in one app. Free for 50 members →</p></div>
+      </div>
+
+      <div class="adcard">
+        <h4><span class="dot2"></span>Institutions</h4>
+        <div class="adlab">Keywords</div>
+        <div class="kw"><span>alumni engagement platform</span><span>college community app</span><span>student club management software</span><span>sell online courses platform</span></div>
+        <div class="adlab">Audience</div>
+        <p class="aud">Educators, admin staff, alumni-cell heads. YouTube pre-roll for student reach.</p>
+        <div class="adprev"><span class="ad-tag">Ad</span><span class="ad-url">olloi.com</span>
+          <div class="ad-head">Build a Thriving Alumni Network</div>
+          <p class="ad-desc">Knowledge hub + RSVP + mentorship in one app. Request a demo →</p></div>
+      </div>
+
+      <div class="adcard">
+        <h4><span class="dot2"></span>Religious</h4>
+        <div class="adlab">Keywords</div>
+        <div class="kw"><span>temple management app</span><span>religious community platform</span><span>mandir trust software India</span></div>
+        <div class="adlab">Audience</div>
+        <p class="aud">Trust admins 40–65. Vernacular keywords in Hindi, Gujarati, Tamil.</p>
+        <div class="adprev"><span class="ad-tag">Ad</span><span class="ad-url">olloi.com</span>
+          <div class="ad-head">Connect Your Devotees in One Place</div>
+          <p class="ad-desc">Share satsang updates & coordinate seva. All in Olloi. Start free →</p></div>
+      </div>
+
+      <div class="adcard">
+        <h4><span class="dot2"></span>Professional</h4>
+        <div class="adlab">Keywords</div>
+        <div class="kw"><span>employee engagement platform India</span><span>internal community tool</span><span>company culture app</span></div>
+        <div class="adlab">Audience</div>
+        <p class="aud">HR managers, founders, association leaders. LinkedIn + Google combo.</p>
+        <div class="adprev"><span class="ad-tag">Ad</span><span class="ad-url">olloi.com</span>
+          <div class="ad-head">Give Your Team a Voice</div>
+          <p class="ad-desc">Culture dashboards, feedback tools & a knowledge base. Book a demo →</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 PHASED ROLLOUT -->
+<section>
+  <div class="wrap">
+    <div class="sec-no">08 — Go-To-Market · Execution</div>
+    <h2 class="sec-title">How to approach communities — phase by phase</h2>
+    <p class="sec-sub">From launch to scale in 12 weeks. Seed with hand-picked pilots, grow on proof, then scale the winning campaigns city by city.</p>
+
+    <div class="phases">
+      <div class="phase">
+        <div class="ptop"><div class="pweek">Weeks 1–3</div><h4>Seed</h4></div>
+        <ul>
+          <li>Activate the free tier for 10 pilot communities</li>
+          <li>Onboard 2 RWAs, 2 colleges, 1 religious group</li>
+          <li>Set up Google Ads search campaigns</li>
+          <li>Train 5 field reps on the demo script</li>
+        </ul>
+      </div>
+      <div class="phase">
+        <div class="ptop"><div class="pweek">Weeks 4–7</div><h4>Grow</h4></div>
+        <ul>
+          <li>Run Google Display + YouTube retargeting</li>
+          <li>Reps run 25 demos across all segments</li>
+          <li>Collect testimonials from pilot users</li>
+          <li>Iterate onboarding from pilot feedback</li>
+        </ul>
+      </div>
+      <div class="phase">
+        <div class="ptop"><div class="pweek">Weeks 8–12</div><h4>Scale</h4></div>
+        <ul>
+          <li>Convert pilots to paid Basic / Business plans</li>
+          <li>Launch the referral-incentive program</li>
+          <li>Scale winning ad campaigns by segment</li>
+          <li>Expand to 3 new cities with local reps</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="repnote"><b>Field motion:</b> each rep targets <b>5 demos/week → 2 conversions</b>, entering via the segment decision-maker (RWA president, alumni-cell head, trust secretary, HR head), then upselling to the Business plan at the 3-month mark — tracked on a shared CRM dashboard.</div>
+
+    <h3>Track from week one</h3>
+    <div class="kpi-strip">
+      <div><div class="kl">CPL · Cost/Lead</div><div class="kv">&lt; ₹500</div></div>
+      <div><div class="kl">CVR · Free→Paid</div><div class="kv">15%</div></div>
+      <div><div class="kl">DAU</div><div class="kv">40% WAU</div></div>
+      <div><div class="kl">NPS</div><div class="kv">50+</div></div>
+      <div><div class="kl">Time to 1st hub use</div><div class="kv">&lt; 10 min</div></div>
+      <div><div class="kl">LTV</div><div class="kv">From M3</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 CLOSER -->
+<section style="border-bottom:none">
+  <div class="wrap">
+    <div class="sec-no">09 — Positioning</div>
+    <h2 class="sec-title">Say it in one breath</h2>
+    <div class="closer">
+      <div class="kicker">The one-line strategy</div>
+      <div class="oneliner">Every rival is <b>one function</b> or <b>one community</b>. Olloi is the only platform where an <b>AI runs all three hubs</b>, across <b>every community type</b> — starting free.</div>
+      <p>Lead with Community AI and the Voice layer — the things no incumbent can show. Sell the whole connected system to the communities those incumbents leave on WhatsApp.</p>
+    </div>
+    <p class="note"><strong>Note on data:</strong> Olloi details are from olloi.com and the internal GTM deck. Competitor figures are synthesised from public 2026 sources and are indicative — community-software pricing changes often, so verify before quoting in a sales context. The gaps section is a deliberate internal assessment, not external marketing.</p>
+  </div>
+</section>
+
+<footer><div class="wrap">Olloi · Confidential Strategy & Competitive Dossier · 2026<br>olloi.com · support@olloi.com · +91 98291 52789</div></footer>
+
+<script>
+  const obs=new IntersectionObserver((es)=>{es.forEach((e,i)=>{if(e.isIntersecting){
+    e.target.style.animationDelay=(i*55)+'ms';e.target.classList.add('reveal');obs.unobserve(e.target);}});},{threshold:.08});
+  document.querySelectorAll('section .wrap > *,.comp,.gap,.sigcard,.prob,.hub,.also,.segblk,.adcard,.phase').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
